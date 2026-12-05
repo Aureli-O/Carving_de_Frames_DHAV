@@ -151,3 +151,9 @@ ffmpeg -y -f dhav -i saida/CAM1.dhav -c copy saida/video_CAM1.mp4
 - A imagem é aberta somente para leitura.
 - O início e o término de cada análise ficam registrados.
 - A mesma imagem (mesmo hash) não é reanalisada sem confirmação.
+
+## Limitações
+
+- A decodificação da data assume o layout de bits descrito na atividade (ano, mês, dia, hora, minuto, segundo).
+- O filtro de data válida pode descartar um cabeçalho legítimo com data corrompida.
+- Frames fragmentados em áreas não contíguas do disco não são remontados.
